@@ -2,53 +2,57 @@
 
 An end-to-end machine learning project for diabetes prediction using scikit-learn.
 
-This repository demonstrates a complete binary classification workflow for structured clinical data, including data preparation, preprocessing, model training, evaluation, model persistence, inference, testing, and an optional Streamlit application.
+This repository presents a complete binary classification workflow for structured clinical data, including dataset preparation, preprocessing, model training, evaluation, model persistence, inference, and an optional Streamlit application for interactive prediction.
 
-## Project goal
+## Overview
 
-The goal of this project is to predict whether a patient is likely to have diabetes based on clinical variables such as glucose level, BMI, age, insulin, pregnancies, and related health indicators.
+The objective of this project is to predict whether a patient is likely to have diabetes based on routine clinical variables such as glucose level, BMI, age, insulin, pregnancies, and related health indicators.
 
 This project demonstrates:
 
 - supervised machine learning for binary classification
-- data cleaning and preprocessing
+- tabular data preparation and preprocessing
 - model training and comparison
-- evaluation using relevant classification metrics
+- evaluation using standard classification metrics
 - reproducible project structure
-- portfolio-ready machine learning development
+- portfolio-ready machine learning implementation
 
-## Recommended dataset format
+## Dataset requirements
 
-This repository expects a CSV file at:
+This repository expects a CSV file located at:
 
 ```bash
 data/diabetes.csv
+```
 
-The dataset should include one binary target column named Outcome.
+The dataset should contain a binary target column named `Outcome`.
 
-Typical feature columns:
+### Expected feature columns
 
-Pregnancies
-Glucose
-BloodPressure
-SkinThickness
-Insulin
-BMI
-DiabetesPedigreeFunction
-Age
-Outcome
+- `Pregnancies`
+- `Glucose`
+- `BloodPressure`
+- `SkinThickness`
+- `Insulin`
+- `BMI`
+- `DiabetesPedigreeFunction`
+- `Age`
+- `Outcome`
 
-Expected target values:
+### Expected target values
 
-0 = no diabetes
-1 = diabetes
+- `0` = no diabetes
+- `1` = diabetes
 
-Important notes:
+### Notes
 
-keep the target column name as Outcome
-keep all feature columns numeric for this starter version
-if your dataset uses different column names, update src/config.py
-Repository structure
+- Keep the target column name as `Outcome`
+- Keep all feature columns numeric for this version of the project
+- If your dataset uses different column names, update `src/config.py`
+
+## Repository structure
+
+```text
 diabetes-prediction-ml/
 ├── data/
 │   ├── README.md
@@ -77,110 +81,147 @@ diabetes-prediction-ml/
 ├── LICENSE
 ├── requirements.txt
 └── README.md
-End-to-end workflow
-1. Clone the repository
+```
+
+## Workflow
+
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/AshishYadav165/diabetes-prediction-ml.git
 cd diabetes-prediction-ml
-2. Create a virtual environment
+```
+
+### 2. Create a virtual environment
 
 On macOS or Linux:
 
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
 
 On Windows:
 
+```bash
 python -m venv .venv
 .venv\Scripts\activate
-3. Install dependencies
+```
+
+### 3. Install dependencies
+
+```bash
 pip install --upgrade pip
 pip install -r requirements.txt
-4. Add your dataset
+```
 
-Place your CSV file here:
+### 4. Add the dataset
 
+Place the dataset file at:
+
+```bash
 data/diabetes.csv
-5. Train the model
+```
+
+### 5. Train the model
+
+```bash
 python -m src.train
+```
 
 This step will:
 
-load the dataset
-split data into training and test sets
-build preprocessing pipelines
-train multiple models
-select the best model based on ROC-AUC
-save the trained model to models/model.joblib
-save evaluation metrics to models/metrics.json
-6. Evaluate the model
+- load the dataset
+- split the data into training and test sets
+- build preprocessing pipelines
+- train multiple models
+- select the best model based on ROC-AUC
+- save the trained model to `models/model.joblib`
+- save evaluation metrics to `models/metrics.json`
+
+### 6. Evaluate the model
+
+```bash
 python -m src.evaluate
-7. Run a sample prediction
+```
+
+### 7. Run a sample prediction
+
+```bash
 python -m src.predict
-8. Launch the optional web app
+```
+
+### 8. Launch the optional web app
+
+```bash
 streamlit run app.py
-How the pipeline works
+```
+
+## Modeling approach
 
 The training pipeline includes:
 
-missing value handling using median imputation
-feature scaling using StandardScaler
-model training using scikit-learn pipelines
-automatic comparison of several classification models
+- missing value handling using median imputation
+- feature scaling using `StandardScaler`
+- model training with scikit-learn pipelines
+- automatic comparison of multiple classification models
 
-Included starter models:
+### Included baseline and candidate models
 
-Logistic Regression
-Random Forest
-Gradient Boosting
+- Logistic Regression
+- Random Forest
+- Gradient Boosting
 
-Why these models were selected:
+### Why these models were selected
 
-Logistic Regression provides a simple and interpretable baseline
-Random Forest captures non-linear relationships effectively
-Gradient Boosting often performs well on structured tabular data
-Metrics
+- **Logistic Regression** provides a simple, interpretable baseline
+- **Random Forest** captures non-linear relationships and interactions effectively
+- **Gradient Boosting** often performs strongly on structured tabular datasets
 
-Accuracy
-How often the model predicts correctly overall.
+## Evaluation metrics
 
-Precision
-Of all positive predictions, how many were actually positive.
+The project reports the following metrics:
 
-Recall
-Of all actual positive cases, how many the model correctly identified.
+- **Accuracy**: overall proportion of correct predictions
+- **Precision**: proportion of predicted positive cases that are actually positive
+- **Recall**: proportion of actual positive cases that are correctly identified
+- **F1-score**: harmonic mean of precision and recall
+- **ROC-AUC**: ability of the model to separate the two classes across thresholds
+- **Confusion matrix**: counts of true positives, true negatives, false positives, and false negatives
 
-F1-score
-A balance between precision and recall.
+For healthcare-oriented screening use cases, recall is often especially important because missed positive cases can carry higher cost.
 
-ROC-AUC
-Measures how well the model separates the two classes across thresholds.
+## Example commands
 
-Confusion matrix
-Shows true positives, true negatives, false positives, and false negatives.
+### Train
 
-For healthcare-related screening problems, recall is often especially important because missing a positive case can be costly.
-
-Example commands
-
-Train:
-
+```bash
 python -m src.train
+```
 
-Evaluate:
+### Evaluate
 
+```bash
 python -m src.evaluate
+```
 
-Predict:
+### Predict
 
+```bash
 python -m src.predict
+```
 
-Run the app:
+### Run the app
 
+```bash
 streamlit run app.py
-Expected input format for predictions
+```
 
-The prediction script uses a sample patient record like this:
+## Prediction input format
 
+The prediction script uses a sample patient record with the following structure:
+
+```python
 sample = {
     "Pregnancies": 2,
     "Glucose": 138,
@@ -191,61 +232,74 @@ sample = {
     "DiabetesPedigreeFunction": 0.627,
     "Age": 47,
 }
+```
 
-You can modify these values in src/predict.py or enter them through the Streamlit app.
+You can modify these values in `src/predict.py` or enter them through the Streamlit application.
 
-Common issues and fixes
+## Common issues
 
-Problem: FileNotFoundError: data/diabetes.csv
-Fix: Make sure your CSV file is placed in the data/ folder and named correctly.
+### File not found: `data/diabetes.csv`
 
-Problem: No module named sklearn
-Fix: Reinstall dependencies using:
+Make sure the dataset file is placed in the `data/` folder and named exactly `diabetes.csv`.
 
+### `No module named sklearn`
+
+Reinstall dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
-Problem: Column mismatch error
-Fix: Verify that your CSV columns match the feature list in src/config.py.
+### Column mismatch error
 
-Problem: Model file not found during prediction
-Fix: Run training first using:
+Confirm that the dataset columns match the expected feature names defined in `src/config.py`.
 
+### Model file not found during prediction
+
+Run training first:
+
+```bash
 python -m src.train
-Responsible use note
+```
+
+## Responsible use
 
 This project is intended for education and portfolio demonstration only. It is not a clinical diagnostic tool and should not be used for medical decision-making.
 
-Next improvements
+## Potential extensions
 
-Once the core project is working, it can be extended with:
+This project can be expanded with:
 
-hyperparameter tuning using GridSearchCV or RandomizedSearchCV
-SHAP explanations
-threshold tuning for improved recall
-model monitoring
-Docker support
-CI with GitHub Actions
-FastAPI deployment
-expanded unit tests for preprocessing and inference
-Project summary
+- hyperparameter tuning using `GridSearchCV` or `RandomizedSearchCV`
+- SHAP-based model explainability
+- probability threshold tuning for recall optimization
+- model monitoring
+- Docker support
+- CI with GitHub Actions
+- FastAPI deployment
+- expanded unit tests for preprocessing and inference
 
-This project demonstrates an end-to-end machine learning workflow for diabetes prediction using Python and scikit-learn. It includes structured data preprocessing, model comparison, evaluation, model persistence, and an optional Streamlit interface for interactive prediction.
+## Project summary
 
-Model performance
+This repository demonstrates an end-to-end machine learning workflow for diabetes prediction using Python and scikit-learn. It covers structured data preprocessing, model comparison, evaluation, model persistence, and interactive prediction through an optional Streamlit interface.
 
-The best-performing model in this project was Gradient Boosting.
+## Current model performance
 
-Evaluation results on the test set:
+The best-performing model in the current implementation was **Gradient Boosting**.
 
-Accuracy: 0.7532
-Precision: 0.6667
-Recall: 0.5926
-F1-score: 0.6275
-ROC-AUC: 0.8393
+### Test set results
 
-Confusion matrix:
+- **Accuracy:** 0.7532
+- **Precision:** 0.6667
+- **Recall:** 0.5926
+- **F1-score:** 0.6275
+- **ROC-AUC:** 0.8393
 
+### Confusion matrix
+
+```text
 [[84, 16],
  [22, 32]]
+```
 
-These results show reasonable discrimination performance for a starter tabular classification project. ROC-AUC was the strongest metric, while recall indicates there is still room to improve sensitivity for positive diabetes cases.
+These results indicate reasonable discrimination performance for a starter tabular classification project. ROC-AUC was the strongest metric, while recall suggests there is still room to improve sensitivity for positive diabetes cases.
